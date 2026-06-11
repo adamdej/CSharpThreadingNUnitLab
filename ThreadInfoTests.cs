@@ -1,6 +1,6 @@
-﻿using NUnit.Framwork;
+﻿using NUnit.Framework;
 
-namespace CSharpThreadingNUnitLab
+namespace CSharpThreadingNUnitLab;
 
 [Parallelizable(ParallelScope.All)]
 public class ThreadInfoTests
@@ -27,7 +27,6 @@ public class ThreadInfoTests
     }
 
     [Test]
-
     public void TestFour()
     {
         Console.WriteLine($"Test Four running on thread: {Environment.CurrentManagedThreadId}");
