@@ -18,7 +18,7 @@ public class BankAccountThreadLocalTests
     {
         BankAccount account = Account.Value!;
         account.Deposit(50);
-        Console.WriteLine($"Deposit Test Balance: {account.GetBalance()} Thread: {Environment.CurrentManagedThreadId}");
+        Console.WriteLine($"Deposit Test Balance: {account.GetBalance()} Thread: {Thread.CurrentThread.Name ?? "Unnamed"} ID: {Environment.CurrentManagedThreadId}");
         Assert.That(account.GetBalance(), Is.EqualTo(150));
     }
 
@@ -27,7 +27,7 @@ public class BankAccountThreadLocalTests
     {
         BankAccount account = Account.Value!;
         account.Withdraw(30);
-        Console.WriteLine($"Withdraw Test Balance: {account.GetBalance()} Thread: {Environment.CurrentManagedThreadId}");
+        Console.WriteLine($"Withdraw Test Balance: {account.GetBalance()} Thread: {Thread.CurrentThread.Name ?? "Unnamed"} ID: {Environment.CurrentManagedThreadId}");
         Assert.That(account.GetBalance(), Is.EqualTo(70));
     }
 
@@ -36,7 +36,7 @@ public class BankAccountThreadLocalTests
     public void BalanceTest()
     {
         BankAccount account = Account.Value!;
-        Console.WriteLine($"Balance Test Balance: {account.GetBalance()} Thread: {Environment.CurrentManagedThreadId}");
+        Console.WriteLine($"Balance Test Balance: {account.GetBalance()} Thread: {Thread.CurrentThread.Name ?? "Unnamed"} ID: {Environment.CurrentManagedThreadId}");
         Assert.That(account.GetBalance(), Is.EqualTo(100));
     }
 
@@ -45,7 +45,7 @@ public class BankAccountThreadLocalTests
     {
         BankAccount account = Account.Value!;
         account.Deposit(0);
-        Console.WriteLine($"Deposit Zero Test Balance: {account.GetBalance()} Thread: {Environment.CurrentManagedThreadId}");
+        Console.WriteLine($"Deposit Zero Test Balance: {account.GetBalance()} Thread: {Thread.CurrentThread.Name ?? "Unnamed"} ID: {Environment.CurrentManagedThreadId}");
         Assert.That(account.GetBalance(), Is.EqualTo(100));
     }
 
@@ -54,7 +54,7 @@ public class BankAccountThreadLocalTests
     {
         BankAccount account = Account.Value!;
         account.Withdraw(0);
-        Console.WriteLine($"Withdraw Zero Test Balance: {account.GetBalance()} Thread: {Environment.CurrentManagedThreadId}");
+        Console.WriteLine($"Withdraw Zero Test Balance: {account.GetBalance()} Thread: {Thread.CurrentThread.Name ?? "Unnamed"} ID: {Environment.CurrentManagedThreadId}");
         Assert.That(account.GetBalance(), Is.EqualTo(100));
     }
 
@@ -63,7 +63,7 @@ public class BankAccountThreadLocalTests
     {
         BankAccount account = Account.Value!;
         account.Withdraw(150);
-        Console.WriteLine($"Withdraw More Than Balance Test Balance: {account.GetBalance()} Thread: {Environment.CurrentManagedThreadId}");
+        Console.WriteLine($"Withdraw More Than Balance Test Balance: {account.GetBalance()} Thread: {Thread.CurrentThread.Name ?? "Unnamed"} ID: {Environment.CurrentManagedThreadId}");
         Assert.That(account.GetBalance(), Is.EqualTo(-50));
     }
 
@@ -72,7 +72,7 @@ public class BankAccountThreadLocalTests
     {
         BankAccount account = Account.Value!;
         account.Withdraw(100);
-        Console.WriteLine($"Withdraw Full Balance Test Balance: {account.GetBalance()} Thread: {Environment.CurrentManagedThreadId}");
+        Console.WriteLine($"Withdraw Full Balance Test Balance: {account.GetBalance()} Thread: {Thread.CurrentThread.Name ?? "Unnamed"} ID: {Environment.CurrentManagedThreadId}");
         Assert.That(account.GetBalance(), Is.EqualTo(0));
     }
 
@@ -83,7 +83,7 @@ public class BankAccountThreadLocalTests
         account.Deposit(50);
         account.Deposit(50);
         account.Deposit(50);
-        Console.WriteLine($"Multiple Deposits Test Balance: {account.GetBalance()} Thread: {Environment.CurrentManagedThreadId}");
+        Console.WriteLine($"Multiple Deposits Test Balance: {account.GetBalance()} Thread: {Thread.CurrentThread.Name ?? "Unnamed"} ID: {Environment.CurrentManagedThreadId}");
         Assert.That(account.GetBalance(), Is.EqualTo(250));
     }
 
@@ -94,7 +94,7 @@ public class BankAccountThreadLocalTests
         account.Withdraw(20);
         account.Withdraw(20);
         account.Withdraw(20);
-        Console.WriteLine($"Withdraw Multiple Times Test Balance: {account.GetBalance()} Thread: {Environment.CurrentManagedThreadId}");
+        Console.WriteLine($"Withdraw Multiple Times Test Balance: {account.GetBalance()} Thread: {Thread.CurrentThread.Name ?? "Unnamed"} ID: {Environment.CurrentManagedThreadId}");
         Assert.That(account.GetBalance(), Is.EqualTo(40));
     }
 
