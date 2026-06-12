@@ -2,7 +2,7 @@
 
 namespace CSharpThreadingNUnitLab;
 
-//[Parallelizable(ParallelScope.All)]
+[Parallelizable(ParallelScope.All)]
 public class ThreadInfoTests
 {
     [Test]

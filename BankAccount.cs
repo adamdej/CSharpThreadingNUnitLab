@@ -1,3 +1,5 @@
+using System.Security.Principal;
+
 namespace CSharpThreadingNUnitLab;
 public class BankAccount
 {
@@ -21,5 +23,11 @@ public class BankAccount
     public int GetBalance()
     {
         return _balance;
+    }
+
+    public void TransferTo(BankAccount targetAccount, int amount)
+    {
+        targetAccount.Deposit(amount);
+        Withdraw(amount);
     }
 }

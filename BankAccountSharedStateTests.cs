@@ -11,7 +11,7 @@ public class BankAccountSharedStateTests
     public void DepositTest()
     {
         _account.Deposit(50);
-        Console.WriteLine($"Deposit Test Balance: {_account.GetBalance()} Thread: {Environment.CurrentManagedThreadId}");
+        Console.WriteLine($"Deposit Test Balance: {_account.GetBalance()} Thread: {Thread.CurrentThread.Name ?? "Unnamed"} ID: {Environment.CurrentManagedThreadId}");
         Assert.That(_account.GetBalance(), Is.GreaterThanOrEqualTo(100));
     }
 
@@ -19,7 +19,7 @@ public class BankAccountSharedStateTests
     public void WithdrawTest()
     {
         _account.Withdraw(30);
-        Console.WriteLine($"Withdraw Test Balance: {_account.GetBalance()} Thread: {Environment.CurrentManagedThreadId}");
+        Console.WriteLine($"Withdraw Test Balance: {_account.GetBalance()} Thread: {Thread.CurrentThread.Name ?? "Unnamed"} ID: {Environment.CurrentManagedThreadId}");
         Assert.That(_account.GetBalance(), Is.LessThanOrEqualTo(100));
     }
 
@@ -27,7 +27,7 @@ public class BankAccountSharedStateTests
     [Test]
     public void BalanceTest()
     {
-        Console.WriteLine($"Balance Test Balance: {_account.GetBalance()} Thread: {Environment.CurrentManagedThreadId}");
+        Console.WriteLine($"Balance Test Balance: {_account.GetBalance()} Thread: {Thread.CurrentThread.Name ?? "Unnamed"} ID: {Environment.CurrentManagedThreadId}");
         Assert.That(_account.GetBalance(), Is.EqualTo(100));
     }
 
